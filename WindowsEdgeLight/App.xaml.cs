@@ -39,8 +39,12 @@ public partial class App : System.Windows.Application
         
         base.OnStartup(e);
 
-        // Check for updates asynchronously
-        _ = CheckForUpdatesAsync();
+        // Custom build: an official update would replace this exe and remove the frame
+        // shape settings, so the update check only runs when explicitly asked for.
+        if (e.Args.Contains("--check-updates"))
+        {
+            _ = CheckForUpdatesAsync();
+        }
     }
 
     protected override void OnExit(ExitEventArgs e)
